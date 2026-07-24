@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toPence, toPounds } from './money';
+import { toPence } from './money';
 import {
   computeEquity,
   equityDriverSplit,

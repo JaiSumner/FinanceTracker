@@ -1,74 +1,28 @@
-import { format, formatDistanceToNowStrict, parseISO } from 'date-fns';
-import { toPounds, type Pence } from '@/lib/finance/money';
+import { toPounds } from './money';
+import type { Pence } from '@/types';
 
 /**
- * Render-layer formatting (§8). Negative numbers use a real minus sign (not
- * parentheses); positive changes are prefixed with '+'. Numbers are meant to be
- * shown in a tabular-numeral monospace face.
+ * Render-layer formatting. Negatives use a real minus sign, not parentheses.
+ * Positive changes are prefixed with '+'.
  */
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const gbp0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
 
-const gbp = new Intl.NumberFormat('en-GB', {
-  style: 'currency',
-  currency: 'GBP',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-const gbp0 = new Intl.NumberFormat('en-GB', {
-  style: 'currency',
-  currency: 'GBP',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
-
-export interface MoneyFormatOptions {
-  showSign?: boolean; // prefix '+' for positive
-  noDecimals?: boolean;
-}
-
-export function formatMoney(pence: Pence, opts: MoneyFormatOptions = {}): string {
+export function fmt(pence: Pence, opts: { sign?: boolean; whole?: boolean } = {}): string {
   const pounds = toPounds(pence);
-  const fmt = opts.noDecimals ? gbp0 : gbp;
-  // Intl renders negatives with a Unicode minus already; force it consistently.
-  const abs = fmt.format(Math.abs(pounds));
+  const f = opts.whole ? gbp0 : gbp;
+  const abs = f.format(Math.abs(pounds));
   if (pounds < 0) return `−${abs}`;
-  if (opts.showSign && pounds > 0) return `+${abs}`;
+  if (opts.sign && pounds > 0) return `+${abs}`;
   return abs;
 }
 
-export function formatPct(pct: number, opts: { showSign?: boolean; decimals?: number } = {}): string {
-  const decimals = opts.decimals ?? 1;
-  const sign = opts.showSign && pct > 0 ? '+' : pct < 0 ? '−' : '';
-  return `${sign}${Math.abs(pct).toFixed(decimals)}%`;
-}
-
-export function signClass(value: number): string {
-  if (value > 0) return 'text-income';
-  if (value < 0) return 'text-essential';
-  return 'text-current';
-}
-
-export function formatMonthKey(key: string): string {
-  const [y, m] = key.split('-').map(Number);
-  return format(new Date(y, m - 1, 1), 'MMMM yyyy');
-}
-
-export function formatMonthKeyShort(key: string): string {
-  const [y, m] = key.split('-').map(Number);
-  return format(new Date(y, m - 1, 1), "MMM ''yy");
-}
-
-export function formatDate(iso: string): string {
-  return format(parseISO(iso), 'd MMM yyyy');
+export function fmtPct(pct: number, sign = false): string {
+  const s = sign && pct > 0 ? '+' : pct < 0 ? '−' : '';
+  return `${s}${Math.abs(pct).toFixed(1)}%`;
 }
 
 export function daysSince(iso: string | null): number | null {
   if (!iso) return null;
-  const ms = Date.now() - new Date(iso).getTime();
-  return Math.floor(ms / (1000 * 60 * 60 * 24));
-}
-
-export function relativeTime(iso: string | null): string {
-  if (!iso) return 'never';
-  return formatDistanceToNowStrict(parseISO(iso), { addSuffix: true });
+  return Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
 }

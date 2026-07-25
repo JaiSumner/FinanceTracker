@@ -75,8 +75,8 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     coverage: {
       provider: 'v8',
-      include: ['src/lib/finance/**/*.ts'],
-      exclude: ['src/lib/finance/**/*.test.ts'],
+      include: ['src/lib/**/*.ts'],
+      exclude: ['src/lib/**/*.test.ts'],
     },
   },
 });

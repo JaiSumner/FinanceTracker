@@ -2,134 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Design system (§8). Deep ink-navy base, semantic colours, monospace numerals.
- * Theme-aware via [data-theme]. WCAG AA contrast. Respects reduced motion.
- */
-
+/* Deep ink-navy base, monospace numerals, semantic colours. Theme-aware. */
 :root {
   --bg: #0b1220;
   --bg-elev: #0f1729;
   --bg-elev2: #141d33;
   --border: #22304d;
   --text: #e7ecf5;
-  --text-dim: #97a4bd;
-  --text-faint: #64708a;
+  --dim: #97a4bd;
+  --faint: #64708a;
   --accent: #2fb67c;
   color-scheme: dark;
 }
-
 :root[data-theme='light'] {
   --bg: #f4f6fb;
   --bg-elev: #ffffff;
   --bg-elev2: #eef1f8;
-  --border: #d8deea;
+  --border: #d6dce8;
   --text: #14203a;
-  --text-dim: #4a5878;
-  --text-faint: #8592ad;
+  --dim: #4a5878;
+  --faint: #8592ad;
   --accent: #1f7a54;
   color-scheme: light;
 }
 
-html, body, #root {
-  height: 100%;
-}
-
+html, body, #root { height: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: 'cv01' 1;
   overflow-x: hidden;
 }
 
-/* Tabular numerals everywhere numbers appear. */
-.num {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
-}
+.num { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 
-/* Semantic text colours mapped to CSS so both themes work. */
 .text-income { color: #2fb67c; }
 .text-essential { color: #e5484d; }
 .text-savings { color: #3b82f6; }
 .text-pension { color: #8b5cf6; }
-.text-discretionary { color: #f5a524; }
-.text-dim { color: var(--text-dim); }
-.text-faint { color: var(--text-faint); }
-.text-current { color: var(--text); }
+.text-fun { color: #f5a524; }
+.text-dim { color: var(--dim); }
+.text-faint { color: var(--faint); }
 
-.card {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-.card-elev2 { background: var(--bg-elev2); }
-
-.divide-border > * + * { border-top: 1px solid var(--border); }
+.card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; }
+.card-2 { background: var(--bg-elev2); border: 1px solid var(--border); border-radius: 12px; }
 .border-app { border-color: var(--border); }
+.divide-app > * + * { border-top: 1px solid var(--border); }
 
-input, select, textarea, button {
-  font-family: inherit;
-}
-.field {
-  background: var(--bg-elev2);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 0.5rem 0.7rem;
-  color: var(--text);
-  width: 100%;
-}
-.field:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 0;
-}
-.btn {
-  border-radius: 9px;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--border);
-  background: var(--bg-elev2);
-  color: var(--text);
-  cursor: pointer;
-  font-weight: 500;
-  transition: background 120ms ease, border-color 120ms ease;
-}
+.field { background: var(--bg-elev2); border: 1px solid var(--border); border-radius: 9px; padding: 0.55rem 0.7rem; color: var(--text); width: 100%; }
+.field:focus { outline: 2px solid var(--accent); }
+.btn { border-radius: 9px; padding: 0.55rem 0.85rem; border: 1px solid var(--border); background: var(--bg-elev2); color: var(--text); cursor: pointer; font-weight: 500; }
 .btn:hover { background: var(--bg-elev); }
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #04120c;
-  font-weight: 600;
-}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #04120c; font-weight: 600; }
 :root[data-theme='light'] .btn-primary { color: #fff; }
 .btn-danger { border-color: #e5484d; color: #e5484d; }
 
-.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
-.safe-area-top { padding-top: env(safe-area-inset-top); }
+.tag { font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--dim); }
 
-/* Count-up + draw-in animations, disabled under reduced motion. */
+.safe-b { padding-bottom: env(safe-area-inset-bottom); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Flow-diagram connectors (the Map). */
+.flow-line { width: 2px; background: var(--border); margin: 0 auto; }
+.flow-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px; }
+
 @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.animate-in { animation: fadeUp 260ms ease both; }
-
+.animate-in { animation: fadeUp 240ms ease both; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
 
-::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-
-.tag {
-  font-size: 0.7rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  color: var(--text-dim);
-}
